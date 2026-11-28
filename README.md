@@ -4,6 +4,10 @@ Solana Devnet escrow frontend for structuring buyer/seller terms, creating escro
 
 > **Devnet demo.** DealLock runs on Solana Devnet with test SOL only. The frontend uses the supplied Anchor IDL; the deployed binary has not been independently matched to the repository Rust source. **Do not use valuable funds.** Every transaction is signed through your connected wallet; the application does not independently initiate transfers. Phantom and other Wallet Standard wallets never expose your private keys or seed phrase to the app. The built-in Temporary Wallet generates a real in-browser keypair whose secret key is stored only in this browser's localStorage for Devnet testing — it is not a secure key manager, is Devnet-only, and should never hold valuable funds.
 
+## Project pitch
+
+DealLock helps freelancers and clients agree on clear work terms before payment. It connects a React frontend to a Solana Devnet escrow program so buyers and sellers can create, fund, confirm delivery, release payment, and inspect deal state from blockchain accounts.
+
 ## Features
 
 - Connect/disconnect Phantom on Solana Devnet; view connected address and SOL balance.
@@ -13,6 +17,9 @@ Solana Devnet escrow frontend for structuring buyer/seller terms, creating escro
 - Gate actions by the latest fetched status, signer role, and confirmed Devnet block time; the program remains authoritative.
 - Show a transaction signature and Devnet Explorer link only after Anchor's confirmed RPC call resolves.
 - Keep optional local drafts and confirmed-signature history separate from on-chain accounts.
+- AI Deal Assistant that extracts deal fields from natural-language descriptions for review before creating an on-chain deal.
+- Responsive desktop sidebar and mobile bottom navigation.
+- Settings page showing wallet, network, and program details.
 
 ## Network and program
 
@@ -62,6 +69,25 @@ npm start         # preview production build
 
 Transactions are not submitted during builds or automated checks. Real buyer/seller transaction testing requires the user to approve each operation in Phantom.
 
+## Suggested demo
+
+1. Connect a Phantom wallet (or use the built-in Temporary wallet) configured for Devnet.
+2. Create a deal and approve the transaction in Phantom.
+3. Use the buyer wallet to fund the new pending deal.
+4. Connect the assigned seller wallet and confirm delivery before the deadline.
+5. Connect as the buyer again and release payment.
+6. Show the on-chain status and confirmed signatures in the app and Explorer.
+
+Use test SOL only. Every transaction requires explicit wallet approval. Do not use valuable funds.
+
+## Build and stack
+
+React, TypeScript, Vite, Tailwind CSS, Solana wallet adapter, `@solana/web3.js`, and `@coral-xyz/anchor` 0.32.1. The supplied legacy IDL is preserved in `src/idl/deallock.json`; a runtime adapter makes it compatible with Anchor 0.32 without inventing account layouts or instructions.
+
+## Verification status
+
+The client uses the supplied IDL and configured Devnet program ID `3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw`. The checked-in Rust source declares the same program ID but the deployed binary has not been independently matched to the repository Rust source. No real buyer/seller transactions have been submitted as part of this coding work. The seven reported passing contract tests and the remaining failing test were not run here; no claim is made that the failing test is fixed.
+
 ## Deploy (Vercel)
 
 Push this repository to GitHub, import it in Vercel, and use the Vite preset:
@@ -71,6 +97,6 @@ Push this repository to GitHub, import it in Vercel, and use the Vite preset:
 
 The public Devnet RPC is configured in the app; no Vite secrets are required. Never add wallet private keys or seed phrases to the repository or deployment settings.
 
-## See also
+## Demo
 
-[HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) — concise demo brief.
+[Open the Vercel deployment](https://deallock-k9vz-git-main-duba-dida-s-projects.vercel.app/)
