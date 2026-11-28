@@ -1,35 +1,34 @@
-import { useMemo } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
-import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react';
-import { WalletAdapterNetwork } from '@solana/wallet-adapter-base';
-import { PhantomWalletAdapter } from '@solana/wallet-adapter-wallets';
-import { WalletModalProvider } from '@solana/wallet-adapter-react-ui';
-import { clusterApiUrl } from '@solana/web3.js';
-import NotFound from './pages/NotFound';
+import { SolanaProvider } from '@/components/providers/SolanaProvider';
+import { AppLayout } from '@/components/layout/AppLayout';
 import Index from './pages/Index';
+import Dashboard from './pages/Dashboard';
+import CreateDeal from './pages/CreateDeal';
+import AiAssistant from './pages/AiAssistant';
+import MyDeals from './pages/MyDeals';
+import DealDetails from './pages/DealDetails';
+import TransactionHistory from './pages/TransactionHistory';
+import About from './pages/About';
+import NotFound from './pages/NotFound';
 
-import '@solana/wallet-adapter-react-ui/styles.css';
-
-const App = () => {
-    const network = WalletAdapterNetwork.Devnet;
-    const endpoint = useMemo(() => clusterApiUrl(network), [network]);
-
-    const wallets = useMemo(() => [new PhantomWalletAdapter()], []);
-
-    return (
-        <ConnectionProvider endpoint={endpoint}>
-            <WalletProvider wallets={wallets} autoConnect>
-                <WalletModalProvider>
-                    <Routes>
-                        <Route path="/" element={<Index />} />
-                        <Route path="*" element={<NotFound />} />
-                    </Routes>
-                    <Toaster />
-                </WalletModalProvider>
-            </WalletProvider>
-        </ConnectionProvider>
-    );
-};
+const App = () => (
+    <SolanaProvider>
+        <Routes>
+            <Route element={<AppLayout />}>
+                <Route path="/" element={<Index />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/create" element={<CreateDeal />} />
+                <Route path="/assistant" element={<AiAssistant />} />
+                <Route path="/deals" element={<MyDeals />} />
+                <Route path="/deals/:dealAddress" element={<DealDetails />} />
+                <Route path="/history" element={<TransactionHistory />} />
+                <Route path="/about" element={<About />} />
+                <Route path="*" element={<NotFound />} />
+            </Route>
+        </Routes>
+        <Toaster />
+    </SolanaProvider>
+);
 
 export default App;

@@ -4,12 +4,27 @@ node_modules
 # Lockfiles
 bun.lock
 
+# Environment / secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
 # Contracts (Anchor / Rust)
 contracts/node_modules
 contracts/target/debug
 contracts/target/release
 contracts/target/sbpf-solana-solana
 contracts/target/.rustc_info.json
+target/
+.anchor/
+test-ledger/
+
+# Never commit keypairs
+*-keypair.json
+id.json
 
 # Vite
 .vite
@@ -22,5 +37,3 @@ cache
 
 # OS files
 .DS_Store
-
-
