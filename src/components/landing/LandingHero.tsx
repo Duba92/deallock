@@ -21,7 +21,7 @@ export const LandingHero = () => (
             >
                 <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-card">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                    Solana Devnet escrow prototype
+                    Solana Devnet escrow
                 </p>
                 <h1 className="text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.6rem]">
                     Your deal terms.
@@ -30,7 +30,7 @@ export const LandingHero = () => (
                 </h1>
                 <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
                     Create an escrow deal on Solana Devnet, review its live status, and use Phantom to approve each action.
-                    Drafts can also be saved locally without submitting a transaction.
+                    Terms can also be prepared locally without submitting a transaction.
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <Link

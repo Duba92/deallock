@@ -114,7 +114,7 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                     </p>
                 )}
 
-                {/* Prominent demo wallet option */}
+                {/* Prominent temporary wallet option */}
                 <section
                     className={cn(
                         'rounded-xl border border-warning/30 bg-warning-soft p-3 transition-colors hover:border-warning/50',
@@ -132,11 +132,11 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                         </span>
                         <span className="min-w-0 flex-1">
                             <span className="block text-sm font-semibold">
-                                Temporary Demo Wallet – Devnet Only
+                                Temporary Wallet – Devnet Only
                             </span>
                             <span className="block text-xs text-muted-foreground">
                                 {pending === 'Temporary Wallet'
-                                    ? 'Connecting demo wallet…'
+                                    ? 'Connecting temporary wallet…'
                                     : 'No install needed · real Devnet transactions'}
                             </span>
                         </span>

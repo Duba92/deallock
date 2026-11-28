@@ -53,9 +53,9 @@ const CreateDeal = () => {
         try {
             if (editingId) updateDraft(editingId, draft);
             else saveDraft(draft);
-            setNotice('Draft saved in this browser. No transaction was created or signed.');
+            setNotice('Deal terms prepared locally. No transaction was created or signed.');
         } catch {
-            setNotice('Could not save the draft. Check browser storage settings and try again.');
+            setNotice('Could not save the terms. Check browser storage settings and try again.');
         }
     };
 
@@ -69,7 +69,7 @@ const CreateDeal = () => {
 
     return <div className="container py-12 md:py-16">
         <PageHeader eyebrow="Create Deal" title="Create a Devnet escrow" description="Enter the deal terms and create a real escrow account on Solana Devnet. Your wallet will ask you to approve the transaction." />
-        <p className="mt-3 text-sm text-muted-foreground">You can still save a local draft without connecting your wallet. Local drafts are not visible to the other party.</p>
+        <p className="mt-3 text-sm text-muted-foreground">You can prepare deal terms locally without connecting your wallet. Prepared terms are not submitted until you create the deal on-chain.</p>
         <form onSubmit={submit} className="mt-8 grid max-w-2xl gap-5 rounded-xl border border-border bg-card p-6 shadow-card">
             {field('seller', 'Seller wallet address')}
             {field('title', 'Deal title')}
@@ -86,7 +86,7 @@ const CreateDeal = () => {
             </div>}
             <div className="flex flex-wrap gap-3">
                 <Button type="button" onClick={() => void createOnChain()} disabled={creating}>{creating ? 'Waiting for wallet / Devnet…' : 'Create on Devnet'}</Button>
-                <Button type="submit" variant="outline">{editingId ? 'Update draft' : 'Save draft'}</Button>
+                <Button type="submit" variant="outline">{editingId ? 'Update terms' : 'Save terms'}</Button>
                 <Button type="button" variant="outline" onClick={() => navigate('/deals')}>View deals</Button>
             </div>
         </form>

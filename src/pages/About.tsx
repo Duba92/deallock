@@ -23,7 +23,7 @@ const FAQ = [
     },
     {
         q: 'Can the deal helper move my funds?',
-        a: 'The browser helper extracts basic text into draft fields. It is not an AI service and does not sign or submit transactions.',
+        a: 'The browser helper extracts basic text into terms. It is not an AI service and does not sign or submit transactions.',
     },
     {
         q: 'What if the seller never delivers?',

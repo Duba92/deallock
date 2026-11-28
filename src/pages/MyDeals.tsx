@@ -36,7 +36,7 @@ const MyDeals = () => {
             setNoticeIsError(false);
             setDrafts(getSavedDrafts());
         } catch {
-            setNotice('Could not delete the draft. Check browser storage settings and try again.');
+            setNotice('Could not delete the terms. Check browser storage settings and try again.');
             setNoticeIsError(true);
         }
     };
@@ -50,7 +50,7 @@ const MyDeals = () => {
             link.download = `deallock-drafts-${new Date().toISOString().slice(0, 10)}.json`;
             link.click();
             window.setTimeout(() => URL.revokeObjectURL(url), 0);
-            setNotice('Draft backup downloaded. Keep it somewhere safe; drafts are stored only in this browser.');
+            setNotice('Terms backup downloaded. Keep it somewhere safe; terms are stored only in this browser.');
             setNoticeIsError(false);
         } catch {
             setNotice('Could not export drafts. Check browser download permissions and try again.');
@@ -65,7 +65,7 @@ const MyDeals = () => {
             if (file.size > 5 * 1024 * 1024) throw new Error('Backup file is too large. Choose a file under 5 MB.');
             const result = importDraftBackup(await file.text());
             setDrafts(getSavedDrafts());
-            setNotice(`${result.imported} draft${result.imported === 1 ? '' : 's'} imported; ${result.skipped} invalid or duplicate draft${result.skipped === 1 ? '' : 's'} skipped.`);
+            setNotice(`${result.imported} term${result.imported === 1 ? '' : 's'} imported; ${result.skipped} invalid or duplicate term${result.skipped === 1 ? '' : 's'} skipped.`);
             setNoticeIsError(false);
         } catch (error) {
             setNotice(error instanceof Error ? error.message : 'Could not import this backup.');
@@ -79,13 +79,13 @@ const MyDeals = () => {
         <PageHeader
             eyebrow="My Deals"
             title="Your deals"
-            description="Live escrow accounts are loaded from Devnet. Local drafts remain separate and are only stored in this browser."
+            description="Live escrow accounts are loaded from Devnet. Prepared terms remain separate and are only stored in this browser."
         />
         <div className="mt-6 flex flex-wrap gap-2">
             <Button variant="outline" onClick={exportBackup} disabled={drafts.length === 0}><Download className="mr-2 h-4 w-4" />Export backup</Button>
             <Button variant="outline" onClick={() => fileInput.current?.click()}><Upload className="mr-2 h-4 w-4" />Import backup</Button>
             <input ref={fileInput} type="file" accept="application/json,.json" className="hidden" onChange={importBackup} aria-label="Choose a DealLock backup file" />
-            <Button asChild><Link to="/create"><Plus className="mr-2 h-4 w-4" />New draft</Link></Button>
+            <Button asChild><Link to="/create"><Plus className="mr-2 h-4 w-4" />New terms</Link></Button>
         </div>
         {notice && <p role={noticeIsError ? 'alert' : 'status'} className={`mt-4 text-sm ${noticeIsError ? 'text-destructive' : 'text-muted-foreground'}`}>{notice}</p>}
         <section className="mt-8">
@@ -109,7 +109,7 @@ const MyDeals = () => {
         </section>
         <section className="mt-12">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <div><h2 className="font-display text-2xl font-bold">Saved drafts</h2><p className="mt-1 text-sm text-muted-foreground">These are not on-chain escrow accounts.</p></div>
+                <div><h2 className="font-display text-2xl font-bold">Prepared terms</h2><p className="mt-1 text-sm text-muted-foreground">These are locally prepared terms, not on-chain escrow accounts.</p></div>
             </div>
         <div className="mt-6 grid max-w-3xl gap-4">{drafts.length ? drafts.map((draft) => <article key={draft.id} className="rounded-xl border border-border bg-card p-5 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-4"><div><Link to={`/deals/${draft.id}`} className="text-lg font-bold hover:text-primary">{draft.title}</Link><p className="mt-1 text-sm text-muted-foreground">{formatSol(Number(draft.amountSol))} - Saved {new Date(draft.savedAt).toLocaleString()}</p></div>
@@ -117,18 +117,18 @@ const MyDeals = () => {
                     <AlertDialogTrigger asChild><Button variant="outline" size="sm">Delete</Button></AlertDialogTrigger>
                     <AlertDialogContent>
                         <AlertDialogHeader>
-                            <AlertDialogTitle>Delete this draft?</AlertDialogTitle>
+                            <AlertDialogTitle>Delete these terms?</AlertDialogTitle>
                             <AlertDialogDescription>This removes “{draft.title}” from this browser. This cannot be undone.</AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
-                            <AlertDialogCancel>Keep draft</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => remove(draft.id)}>Delete draft</AlertDialogAction>
+                            <AlertDialogCancel>Keep terms</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => remove(draft.id)}>Delete terms</AlertDialogAction>
                         </AlertDialogFooter>
                     </AlertDialogContent>
                 </AlertDialog>
             </div>
             <p className="mt-3 break-all text-sm">Seller: <span className="font-mono">{draft.seller}</span></p><p className="mt-2 text-sm text-muted-foreground">Deadline: {new Date(draft.deadline).toLocaleString()}</p><p className="mt-3 text-sm">{draft.description}</p>
-        </article>) : <div className="rounded-xl border border-dashed border-input p-8 text-center"><p className="text-muted-foreground">No drafts saved yet.</p><Link to="/create" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">Prepare a deal draft</Link></div>}</div>
+        </article>) : <div className="rounded-xl border border-dashed border-input p-8 text-center"><p className="text-muted-foreground">No prepared terms yet.</p><Link to="/create" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">Prepare deal terms</Link></div>}</div>
         </section>
     </div>;
 };

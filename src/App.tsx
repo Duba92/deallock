@@ -15,9 +15,9 @@ import NotFound from './pages/NotFound';
 const App = () => (
     <SolanaProvider>
         <Routes>
-            <Route element={<AppLayout />}>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/dashboard" element={<Dashboard />} />
+                <Route element={<AppLayout />}>
+                    <Route index element={<Dashboard />} />
+                    <Route path="dashboard" element={<Dashboard />} />
                 <Route path="/create" element={<CreateDeal />} />
                 <Route path="/assistant" element={<AiAssistant />} />
                 <Route path="/deals" element={<MyDeals />} />
