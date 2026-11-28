@@ -50,7 +50,7 @@ export const EscrowFlowCard = () => (
 
         <div className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
             <Clock className="h-3.5 w-3.5" />
-            Deadline and status are checked on-chain
+                    Planned flow - not deployed
         </div>
     </motion.div>
 );
@@ -67,3 +67,4 @@ const Connector = () => (
         <ArrowDown className="h-4 w-4" />
     </div>
 );
+
