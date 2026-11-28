@@ -8,8 +8,7 @@ export const SiteFooter = () => (
             <div className="space-y-3">
                 <Logo />
                 <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                    Your money. Protected until the deal is done. Open-source escrow running on Solana Devnet.
-                    Devnet SOL has no real-world value.
+                    Solana escrow project. Prepare deal drafts locally; the on-chain program is not deployed yet.
                 </p>
             </div>
             <nav className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3" aria-label="Footer">
@@ -22,3 +21,4 @@ export const SiteFooter = () => (
         </div>
     </footer>
 );
+
