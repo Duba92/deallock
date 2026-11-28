@@ -14,7 +14,7 @@ export const AppLayout = () => {
     return (
         <div className="min-h-screen bg-background">
             <Sidebar className="hidden lg:flex" />
-            <div className="flex min-h-screen flex-col lg:pl-64">
+            <div className="flex min-h-screen flex-col lg:pr-64">
                 <MobileTopBar className="lg:hidden" />
                 <main className="flex-1 pb-24 lg:pb-0">
                     <Outlet />

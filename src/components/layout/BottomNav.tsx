@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { NAV_ITEMS } from './navItems';
+import { MOBILE_NAV_ITEMS } from './navItems';
 import { cn } from '@/lib/utils';
 
 /** Mobile bottom navigation bar. */
@@ -11,8 +11,8 @@ export const BottomNav = ({ className }: { className?: string }) => (
         )}
         aria-label="Primary"
     >
-        <ul className="grid grid-cols-6">
-            {NAV_ITEMS.map((item) => (
+        <ul className="grid grid-cols-5">
+            {MOBILE_NAV_ITEMS.map((item) => (
                 <li key={item.to} className="min-w-0">
                     <NavLink
                         to={item.to}

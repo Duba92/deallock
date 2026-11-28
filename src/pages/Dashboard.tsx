@@ -24,7 +24,7 @@ const Dashboard = () => {
             <div className="rounded-xl border border-border bg-card p-6"><p className="text-sm text-muted-foreground">Local drafts</p><p className="mt-2 text-3xl font-bold">{drafts.length}</p></div>
             <div className="rounded-xl border border-border bg-card p-6"><p className="text-sm text-muted-foreground">Draft amount total</p><p className="mt-2 text-3xl font-bold">{formatSol(total)}</p></div>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3"><Link to="/create" className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Create a deal</Link><Link to="/deals" className="inline-flex h-10 items-center rounded-md border border-input px-4 text-sm font-medium">View deals</Link></div>
+        <div className="mt-6 flex flex-wrap gap-3"><Link to="/create" className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Create a deal</Link><Link to="/deals" className="inline-flex h-10 items-center rounded-md border border-input px-4 text-sm font-medium">View deals</Link><Link to="/assistant" className="inline-flex h-10 items-center rounded-md border border-input px-4 text-sm font-medium">AI Deal Assistant</Link></div>
     </div>;
 };
 export default Dashboard;
