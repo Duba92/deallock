@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useConnection } from '@solana/wallet-adapter-react';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ProgramStatusNotice } from '@/components/layout/ProgramStatusNotice';
 import { explorerAddressUrl, explorerTxUrl } from '@/config/solana';
 import { formatDateTime } from '@/lib/format';
 import { getConfirmedTransactions } from '@/lib/transactions';
@@ -64,7 +63,6 @@ const TransactionHistory = () => {
 
     return <div className="container py-12 md:py-16">
         <PageHeader eyebrow="Transaction History" title="Confirmed Devnet activity" description="Only signatures returned after confirmed on-chain transactions appear here. History is saved locally in this browser." />
-        <div className="mt-8"><ProgramStatusNotice /></div>
         {error && <p role="alert" className="mt-5 text-sm text-destructive">{error}</p>}
         {loading && <p role="status" className="mt-5 text-sm text-muted-foreground">Verifying saved signatures against Solana Devnet…</p>}
         {notice && <p role="status" className="mt-5 text-sm text-muted-foreground">{notice}</p>}

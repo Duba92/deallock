@@ -2,7 +2,7 @@
 
 DealLock is a Solana Devnet escrow frontend for structuring buyer/seller terms, creating escrow deals, tracking on-chain status, and invoking the deployed program's deal actions with Phantom approval.
 
-> **Devnet/testing notice:** The frontend uses the supplied legacy Anchor IDL at `src/idl/deallock.json` and the configured program ID. The repository Rust source does not match that interface, and the deployed binary has not been independently verified against the supplied IDL. Use Devnet test SOL only; do not rely on this prototype for valuable funds.
+> **Devnet demo:** DealLock runs on Solana Devnet with test SOL only. The frontend uses the supplied Anchor IDL; the deployed binary has not yet been independently matched to the repository Rust source. Do not use valuable funds.
 
 ## What works
 

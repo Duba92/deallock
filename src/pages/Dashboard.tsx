@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ProgramStatusNotice } from '@/components/layout/ProgramStatusNotice';
 import { getSavedDrafts } from '@/lib/drafts';
 import { formatSol, lamportsToSol } from '@/lib/format';
 import { useDealLock } from '@/hooks/useDealLock';
@@ -16,7 +15,6 @@ const Dashboard = () => {
     const fundedAmount = deals.filter((deal) => deal.status === 'funded' || deal.status === 'deliveryConfirmed')
         .reduce((sum, deal) => sum + lamportsToSol(deal.amountLamports), 0);
     return <div className="container py-12 md:py-16"><PageHeader eyebrow="Dashboard" title="Deal workspace" description="A live summary of Devnet escrow accounts and drafts saved in this browser." />
-        <div className="mt-8"><ProgramStatusNotice /></div>
         <p className="mt-3 text-sm text-muted-foreground">Devnet amounts are test tokens, not mainnet value. Draft totals are not funds held in escrow.</p>
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
         {!connected && <p className="mt-4 text-sm text-muted-foreground">Connect Phantom to load escrow accounts associated with your wallet.</p>}

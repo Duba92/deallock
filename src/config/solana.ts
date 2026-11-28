@@ -12,9 +12,6 @@ export const RPC_ENDPOINT: string = clusterApiUrl(SOLANA_CLUSTER);
 /** DealLock program deployed on Devnet. */
 export const PROGRAM_ID = '3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw';
 
-export const CONTRACT_SOURCE_NOTICE =
-    'DealLock uses the supplied Anchor IDL to interact with the deployed Devnet program. Every transaction requires Phantom approval and is still subject to on-chain authorization, status, and deadline checks. Do not use valuable funds on Devnet.';
-
 /** On-chain field limits — must match the Rust program constants. */
 export const DEAL_LIMITS = {
     TITLE_MAX: 64,

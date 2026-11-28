@@ -1,5 +1,4 @@
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ProgramStatusNotice } from '@/components/layout/ProgramStatusNotice';
 import { ESCROW_STEPS } from '@/components/landing/StepsSection';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { PROGRAM_ID, explorerAddressUrl } from '@/config/solana';
@@ -43,9 +42,6 @@ const About = () => (
             title="DealLock project status"
             description="DealLock connects Phantom to the configured Devnet escrow program using the supplied Anchor IDL. Wallet approval is required for every transaction."
         />
-        <div className="mt-8">
-            <ProgramStatusNotice />
-        </div>
 
         <section className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
             <div>

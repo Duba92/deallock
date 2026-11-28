@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ProgramStatusNotice } from '@/components/layout/ProgramStatusNotice';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -70,9 +69,6 @@ const CreateDeal = () => {
 
     return <div className="container py-12 md:py-16">
         <PageHeader eyebrow="Create Deal" title="Create a Devnet escrow" description="Enter the deal terms and create a real escrow account on Solana Devnet. Phantom will ask you to approve the transaction." />
-        <div className="mt-8">
-            <ProgramStatusNotice />
-        </div>
         <p className="mt-3 text-sm text-muted-foreground">You can still save a local draft without connecting your wallet. Local drafts are not visible to the other party.</p>
         <form onSubmit={submit} className="mt-8 grid max-w-2xl gap-5 rounded-xl border border-border bg-card p-6 shadow-card">
             {field('seller', 'Seller wallet address')}

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ProgramStatusNotice } from '@/components/layout/ProgramStatusNotice';
 import { Button } from '@/components/ui/button';
 import {
     AlertDialog,
@@ -87,9 +86,6 @@ const MyDeals = () => {
             <Button variant="outline" onClick={() => fileInput.current?.click()}><Upload className="mr-2 h-4 w-4" />Import backup</Button>
             <input ref={fileInput} type="file" accept="application/json,.json" className="hidden" onChange={importBackup} aria-label="Choose a DealLock backup file" />
             <Button asChild><Link to="/create"><Plus className="mr-2 h-4 w-4" />New draft</Link></Button>
-        </div>
-        <div className="mt-8">
-            <ProgramStatusNotice />
         </div>
         {notice && <p role={noticeIsError ? 'alert' : 'status'} className={`mt-4 text-sm ${noticeIsError ? 'text-destructive' : 'text-muted-foreground'}`}>{notice}</p>}
         <section className="mt-8">
