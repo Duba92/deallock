@@ -88,13 +88,17 @@ React, TypeScript, Vite, Tailwind CSS, Solana wallet adapter, `@solana/web3.js`,
 
 The client uses the supplied IDL and configured Devnet program ID `3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw`. The checked-in Rust source declares the same program ID but the deployed binary has not been independently matched to the repository Rust source. No real buyer/seller transactions have been submitted as part of this coding work. The seven reported passing contract tests and the remaining failing test were not run here; no claim is made that the failing test is fixed.
 
-## Deploy (Vercel)
+## Deploy
 
-Push this repository to GitHub, import it in Vercel, and use the Vite preset:
+Push this repository to GitHub and import it in Netlify (or Vercel) using the Vite preset:
 
 - Build command: `npm run build`
 - Output directory: `dist`
 
 The public Devnet RPC is configured in the app; no Vite secrets are required. Never add wallet private keys or seed phrases to the repository or deployment settings.
 
-To run locally: `npm ci && npm run dev`. No live deployment is currently available — the Vercel link previously referenced is no longer active.
+## Live demo
+
+[Open on Netlify](https://deallock.netlify.app/)
+
+To run locally: `npm ci && npm run dev`.
