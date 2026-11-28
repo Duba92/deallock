@@ -136,9 +136,13 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                                     )}
                                     <span className="min-w-0 flex-1">
                                         <span className="block truncate text-sm font-medium">{name}</span>
-                                        <span className="block text-xs text-muted-foreground">
-                                            {isPending ? 'Connecting…' : 'Detected'}
-                                        </span>
+<span className="block text-xs text-muted-foreground">
+                                        {isPending
+                                            ? 'Connecting…'
+                                            : entry.readyState === WalletReadyState.Loadable
+                                              ? 'No install needed'
+                                              : 'Detected'}
+                                    </span>
                                     </span>
                                     {isPending || connecting ? (
                                         <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
@@ -191,6 +195,11 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                         </p>
                     </div>
                 )}
+
+                <p className="text-[11px] leading-relaxed text-muted-foreground">
+                    The Temporary wallet is generated and stored only in this browser for Devnet
+                    testing. It never asks for or displays your keys or seed phrase.
+                </p>
             </DialogContent>
         </Dialog>
     );
