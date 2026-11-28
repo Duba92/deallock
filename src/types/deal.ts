@@ -1,9 +1,9 @@
 /**
  * Shared Deal types. These mirror the on-chain `Deal` account
- * that will be defined in the Anchor program (Phase 2).
+ * decoded from the supplied Anchor IDL and Devnet accounts.
  */
 
-export type DealStatus = 'pending' | 'funded' | 'completed' | 'refunded';
+export type DealStatus = 'pending' | 'funded' | 'deliveryConfirmed' | 'completed' | 'refunded';
 
 export interface Deal {
     /** Deal PDA address (base58). */
@@ -22,12 +22,13 @@ export interface Deal {
     bump: number;
 }
 
-export type DealTxKind = 'create' | 'fund' | 'release' | 'refund';
+export type DealTxKind = 'create' | 'fund' | 'confirmDelivery' | 'release' | 'refund';
 
 export interface DealTransaction {
     signature: string;
     kind: DealTxKind;
     dealAddress: string;
+    walletAddress: string;
     /** Unix timestamp (seconds) — from the confirmed block time. */
     blockTime: number | null;
 }

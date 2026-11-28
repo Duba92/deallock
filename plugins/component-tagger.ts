@@ -6,7 +6,7 @@ import type { Plugin } from "vite";
 
 const VALID_EXTENSIONS = new Set([".jsx", ".tsx"]);
 
-interface JSXNode extends Node {
+type JSXNode = {
   type: string;
   name?: {
     type?: string;
@@ -18,7 +18,7 @@ interface JSXNode extends Node {
     name?: { name?: string };
   }>;
   loc?: { start: { line: number; column: number } };
-}
+};
 
 /**
  * Returns a Vite plugin that adds component data attributes for component selection.

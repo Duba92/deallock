@@ -2,8 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowDown, CheckCircle2, Clock, Lock, RotateCcw } from 'lucide-react';
 
 /**
- * Illustrative diagram of the escrow lifecycle (not live data).
- * Mirrors the four on-chain instructions of the DealLock program.
+ * The lifecycle is illustrative; deal-specific status is loaded on the deal page.
  */
 export const EscrowFlowCard = () => (
     <motion.div
@@ -13,14 +12,14 @@ export const EscrowFlowCard = () => (
         className="relative rounded-2xl border border-border bg-card p-5 shadow-lift sm:p-6"
     >
         <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">How a deal moves</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Devnet escrow lifecycle</p>
             <span className="rounded-full bg-neutral-soft px-2.5 py-1 text-[11px] font-medium text-neutral">
-                Diagram
+                Status on deal page
             </span>
         </div>
 
         <div className="mt-5 space-y-2">
-            <FlowRow role="Buyer" detail="Creates the deal and deposits SOL" />
+            <FlowRow role="Buyer" detail="Creates and funds the deal" />
             <Connector />
             <div className="rounded-xl border border-primary/20 bg-accent p-4">
                 <div className="flex items-center gap-3">
@@ -29,28 +28,30 @@ export const EscrowFlowCard = () => (
                     </span>
                     <div>
                         <p className="font-display font-bold text-accent-foreground">Escrow vault (PDA)</p>
-                        <p className="text-sm text-muted-foreground">Controlled by the program, not a person</p>
+                        <p className="text-sm text-muted-foreground">Derived from the deal account</p>
                     </div>
                 </div>
             </div>
+            <Connector />
+            <FlowRow role="Seller" detail="Confirms delivery with the assigned wallet" />
             <Connector />
             <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-xl border border-success/25 bg-success-soft p-3.5">
                     <CheckCircle2 className="h-4 w-4 text-success" />
                     <p className="mt-2 text-sm font-semibold text-foreground">Release</p>
-                    <p className="text-xs leading-snug text-muted-foreground">Buyer confirms delivery and funds go to seller</p>
+                    <p className="text-xs leading-snug text-muted-foreground">Buyer releases after seller confirmation</p>
                 </div>
                 <div className="rounded-xl border border-border bg-muted p-3.5">
                     <RotateCcw className="h-4 w-4 text-neutral" />
                     <p className="mt-2 text-sm font-semibold text-foreground">Refund</p>
-                    <p className="text-xs leading-snug text-muted-foreground">Deadline passes and funds go back to buyer</p>
+                    <p className="text-xs leading-snug text-muted-foreground">Buyer refund after deadline</p>
                 </div>
             </div>
         </div>
 
         <div className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
             <Clock className="h-3.5 w-3.5" />
-                    Planned flow - not deployed
+            Each transaction requires Phantom approval and Devnet confirmation
         </div>
     </motion.div>
 );

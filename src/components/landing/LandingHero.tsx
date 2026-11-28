@@ -4,9 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { EscrowFlowCard } from './EscrowFlowCard';
 
 const POINTS = [
-    'Draft deal terms in this browser',
-    'Review the intended escrow rules',
-    'On-chain escrow awaits program deployment',
+    'Create and review real Devnet escrow deals',
+    'Use Phantom approval for every transaction',
+    'Track on-chain deal status and signatures',
 ];
 
 export const LandingHero = () => (
@@ -20,8 +20,8 @@ export const LandingHero = () => (
                 className="space-y-7"
             >
                 <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-card">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                    Solana escrow project - draft tools available
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                    Solana Devnet escrow prototype
                 </p>
                 <h1 className="text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.6rem]">
                     Your deal terms.
@@ -29,8 +29,8 @@ export const LandingHero = () => (
                     <span className="text-primary">Prepared clearly before you commit.</span>
                 </h1>
                 <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-                    Prepare and review escrow terms before they are shared. This build saves drafts in your browser;
-                    it does not yet hold SOL or send transactions because the DealLock program is not deployed.
+                    Create an escrow deal on Solana Devnet, review its live status, and use Phantom to approve each action.
+                    Drafts can also be saved locally without submitting a transaction.
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <Link

@@ -6,18 +6,14 @@ import { clusterApiUrl } from '@solana/web3.js';
  */
 export const SOLANA_CLUSTER = 'devnet' as const;
 
-/** Optional custom RPC (e.g. Helius/QuickNode devnet URL) via VITE_SOLANA_RPC_URL. */
-export const RPC_ENDPOINT: string =
-    (import.meta.env.VITE_SOLANA_RPC_URL as string | undefined) || clusterApiUrl(SOLANA_CLUSTER);
+/** Always use the public Devnet RPC; the app must never silently switch clusters. */
+export const RPC_ENDPOINT: string = clusterApiUrl(SOLANA_CLUSTER);
 
-/**
- * DealLock Anchor program ID.
- * Intentionally `null` until the program is actually deployed to Devnet (Phase 4).
- * Never replace this with an invented address.
- */
-export const PROGRAM_ID: string | null = null;
+/** DealLock program deployed on Devnet. */
+export const PROGRAM_ID = '3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw';
 
-export const isProgramDeployed = (): boolean => PROGRAM_ID !== null;
+export const CONTRACT_SOURCE_NOTICE =
+    'DealLock uses the supplied Anchor IDL to interact with the deployed Devnet program. Every transaction requires Phantom approval and is still subject to on-chain authorization, status, and deadline checks. Do not use valuable funds on Devnet.';
 
 /** On-chain field limits — must match the Rust program constants. */
 export const DEAL_LIMITS = {

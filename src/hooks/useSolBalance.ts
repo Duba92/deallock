@@ -8,24 +8,35 @@ export const useSolBalance = () => {
     const { publicKey } = useWallet();
     const [balance, setBalance] = useState<number | null>(null);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!publicKey) {
             setBalance(null);
             setLoading(false);
+            setError(null);
             return;
         }
         let cancelled = false;
         setLoading(true);
+        setError(null);
         connection
             .getBalance(publicKey, 'confirmed')
             .then((lamports) => !cancelled && setBalance(lamports / LAMPORTS_PER_SOL))
-            .catch(() => !cancelled && setBalance(null))
+            .catch(() => {
+                if (!cancelled) {
+                    setBalance(null);
+                    setError('Unable to load your Devnet balance. Check your connection and try again.');
+                }
+            })
             .finally(() => !cancelled && setLoading(false));
 
         const subId = connection.onAccountChange(
             publicKey,
-            (info) => setBalance(info.lamports / LAMPORTS_PER_SOL),
+            (info) => {
+                setBalance(info.lamports / LAMPORTS_PER_SOL);
+                setError(null);
+            },
             'confirmed',
         );
         return () => {
@@ -34,5 +45,5 @@ export const useSolBalance = () => {
         };
     }, [connection, publicKey]);
 
-    return { balance, loading };
+    return { balance, loading, error };
 };

@@ -1,21 +1,22 @@
 import { PageHeader } from '@/components/layout/PageHeader';
+import { ProgramStatusNotice } from '@/components/layout/ProgramStatusNotice';
 import { ESCROW_STEPS } from '@/components/landing/StepsSection';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { PROGRAM_ID, explorerAddressUrl } from '@/config/solana';
 
-const PLANNED_RULES = [
-    'Only the buyer who created a deal can release its payment.',
-    'Refunds can only be sent to the original buyer wallet.',
-    'A deal can be funded exactly once, with exactly the agreed amount.',
-    'A deal can be settled (released or refunded) exactly once.',
-    'Refunds are only possible after the on-chain deadline has passed.',
-    'Every account and PDA address is checked by the program, not just by this website.',
+const PROGRAM_RULES = [
+    'Create, fund, release, and refund instructions require the buyer signer specified by the IDL.',
+    'Delivery confirmation requires the assigned seller signer.',
+    'The client only offers payment release after the fetched status is deliveryConfirmed.',
+    'The client only offers funding for pending deals before their deadline.',
+    'The client only offers refunds for funded deals after confirmed Devnet block time passes the deadline.',
+    'These are client-side eligibility checks; the deployed program makes the final authorization decision.',
 ];
 
 const FAQ = [
     {
         q: 'Is this real money?',
-        a: 'No escrow program is deployed yet. The current app only saves local drafts and does not move SOL.',
+        a: 'Transactions are sent to Solana Devnet and require Phantom approval; they do not use mainnet SOL. The supplied IDL is used by the client, but the deployed binary has not been independently verified against the repository Rust source. Do not deposit valuable funds.',
     },
     {
         q: 'How do I set up Phantom for Devnet?',
@@ -27,7 +28,7 @@ const FAQ = [
     },
     {
         q: 'What if the seller never delivers?',
-        a: 'The refund flow is not available until the on-chain program is implemented and deployed.',
+        a: 'The client enables the buyer refund action only when the on-chain deal is funded and the confirmed Devnet block time is past its deadline. The deployed program remains the authority and may reject the transaction.',
     },
     {
         q: 'Can the seller cancel a deal?',
@@ -40,8 +41,11 @@ const About = () => (
         <PageHeader
             eyebrow="About & How It Works"
             title="DealLock project status"
-            description="DealLock is a Solana escrow project. This frontend can prepare local deal drafts; the escrow program has not been deployed, so it cannot hold or transfer SOL."
+            description="DealLock connects Phantom to the configured Devnet escrow program using the supplied Anchor IDL. Wallet approval is required for every transaction."
         />
+        <div className="mt-8">
+            <ProgramStatusNotice />
+        </div>
 
         <section className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
             <div>
@@ -63,9 +67,9 @@ const About = () => (
 
             <aside className="space-y-6">
                 <div className="rounded-xl bg-ink p-6 text-ink-foreground">
-                    <h2 className="text-xl font-bold text-ink-foreground">Planned program rules</h2>
+                    <h2 className="text-xl font-bold text-ink-foreground">Client-side safety checks</h2>
                     <ul className="mt-4 space-y-3">
-                        {PLANNED_RULES.map((r) => (
+                        {PROGRAM_RULES.map((r) => (
                             <li key={r} className="flex gap-3 text-sm leading-relaxed text-ink-foreground/80">
                                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
                                 {r}
@@ -75,20 +79,25 @@ const About = () => (
                 </div>
                 <div className="rounded-xl border border-border bg-card p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                        Program on Devnet
+                        Program account on Devnet
                     </p>
                     {PROGRAM_ID ? (
-                        <a
-                            href={explorerAddressUrl(PROGRAM_ID)}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="mt-2 block break-all font-mono text-sm text-primary hover:underline"
-                        >
-                            {PROGRAM_ID}
-                        </a>
+                        <>
+                            <a
+                                href={explorerAddressUrl(PROGRAM_ID)}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-2 block break-all font-mono text-sm text-primary hover:underline"
+                            >
+                                {PROGRAM_ID}
+                            </a>
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                The frontend uses the supplied IDL. The local Rust source differs from the deployed program interface, so the deployed binary has not been independently verified against that source.
+                            </p>
+                        </>
                     ) : (
                         <p className="mt-2 text-sm text-muted-foreground">
-                            Not deployed yet. The program address will appear here after Devnet deployment.
+                            No Devnet program address is configured.
                         </p>
                     )}
                 </div>

@@ -1,42 +1,67 @@
 # DealLock
 
-DealLock is a Solana escrow frontend project. The current build supports local deal drafts; it does not create escrow accounts, submit transactions, or transfer SOL because the Anchor program has not been implemented and deployed.
+DealLock is a Solana Devnet escrow frontend for structuring buyer/seller terms, creating escrow deals, tracking on-chain status, and invoking the deployed program's deal actions with Phantom approval.
+
+> **Devnet/testing notice:** The frontend uses the supplied legacy Anchor IDL at `src/idl/deallock.json` and the configured program ID. The repository Rust source does not match that interface, and the deployed binary has not been independently verified against the supplied IDL. Use Devnet test SOL only; do not rely on this prototype for valuable funds.
+
+## What works
+
+- Connect/disconnect Phantom on Solana Devnet and view the connected address and SOL balance.
+- Create deals with a real `createDeal` instruction and the exact buyer/deal ID PDA and vault PDA seeds.
+- Load Deal accounts from Devnet, including buyer/seller, amount, deadline, timestamps, and status.
+- Submit `fundDeal`, seller-signed `confirmDelivery`, buyer-signed `releasePayment`, and eligible buyer `refundExpired` transactions.
+- Gate actions by the latest fetched status, signer role, and confirmed Devnet block time; the program remains authoritative.
+- Show a transaction signature and Devnet Explorer link only after Anchor's confirmed RPC call resolves.
+- Keep optional local drafts and confirmed-signature history separate from on-chain accounts.
+
+No private keys or seed phrases are requested or stored. Every transaction is signed through the connected Phantom wallet; the application does not independently initiate transfers.
 
 ## Run locally
 
-1. Install Node.js and npm.
-2. From the project folder, run `npm install`.
-3. Run `npm run dev` and open the local URL printed by Vite.
-
-To serve a production build locally:
+Use Node.js 22.x (22.12 or newer) and npm:
 
 ```bash
+npm ci
+npm run dev
+```
+
+Quality checks:
+
+```bash
+npm run lint
+npm run typecheck
 npm run build
-npm start
 ```
 
-## Deploy
+Vite prints the local development URL. To preview the production build, run `npm run build` followed by `npm start`.
 
-This project is configured for Vercel. It uses the existing `vercel.json` SPA rewrite and
-outputs to `dist`.
+## Network and program
 
-Deploy from the project directory with Vercel CLI:
+- Cluster: Solana Devnet only (`src/config/solana.ts`)
+- Program ID: `3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw`
+- Supplied interface: `src/idl/deallock.json` (kept verbatim)
+- Anchor client: `@coral-xyz/anchor` 0.32.1
 
-```bash
-npx vercel
-npx vercel --prod
-```
+The runtime adapter in `src/lib/deallock-client.ts` reshapes the legacy IDL to Anchor 0.32's current format and derives standard Anchor discriminators with byte-safe SHA-256. It does not add instructions, account layouts, or enum variants.
 
-Set `VITE_SOLANA_RPC_URL` in the deployment environment only when a public custom Devnet RPC
-is needed. Do not place private RPC credentials or wallet keypairs in Vite environment variables.
+## Try the buyer and seller flow
 
-The app targets Solana Devnet for wallet display and balance lookup. Set `VITE_SOLANA_RPC_URL` in `.env` to use a custom Devnet RPC; otherwise the public Devnet endpoint is used. Vite variables are included in browser code, so use only public RPC credentials with appropriate rate limits.
+1. Switch Phantom to Devnet and obtain test SOL from the Solana faucet.
+2. Connect Phantom, create a deal, and approve the transaction.
+3. Use the buyer wallet to fund the pending deal.
+4. Open the same Devnet deal using the assigned seller wallet and confirm delivery before the deadline.
+5. Reconnect as the buyer to release payment after delivery confirmation.
+6. For an expired funded deal, the buyer may request a refund only after Devnet's confirmed block time is past the deadline.
 
-## Current features
+Transactions are not submitted during builds or automated checks. Real buyer/seller transaction testing requires the user to approve each operation in Phantom.
 
-- Connect a Phantom wallet and view its Devnet address and balance.
-- Create, validate, edit, review, and delete deal drafts stored in the current browser.
-- Extract basic deal fields from text in the browser and review them in the draft form.
-- View draft totals on the dashboard.
+## GitHub and Vercel
 
-Drafts are not shared with another user and are not blockchain records. The deal helper is a small local text parser, not an AI service. On-chain deal creation, funding, release, refunds, and transaction history require a reviewed and deployed Solana program plus its client integration.
+Push the reviewed project to GitHub, import the repository in Vercel, and use the Vite preset with:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
+The public Devnet RPC is configured in the app; no Vite secrets are required. Never add wallet private keys or seed phrases to the repository or deployment settings.
+
+See [HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md) for a concise demo brief.

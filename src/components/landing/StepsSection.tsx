@@ -4,30 +4,35 @@ export const ESCROW_STEPS = [
     {
         ix: 'create_deal',
         title: 'Create the deal',
-        body: 'The buyer will enter the seller wallet, title, description, amount and deadline. The future program will create a deal account on Solana.',
+        body: 'The buyer enters the seller wallet, scope, amount, and deadline, then approves deal creation in Phantom.',
     },
     {
         ix: 'fund_deal',
         title: 'Lock the payment',
-        body: 'The buyer will deposit the exact agreed amount into a program-controlled vault. A deal should be fundable once.',
+        body: 'The buyer approves funding for a pending deal before its deadline. The program validates the escrow transfer.',
+    },
+    {
+        ix: 'confirm_delivery',
+        title: 'Confirm delivery',
+        body: 'The assigned seller signs a delivery confirmation before the deadline.',
     },
     {
         ix: 'release_payment',
-        title: 'Release on delivery',
-        body: 'When the work is delivered, the buyer should be able to approve release of SOL to the seller.',
+        title: 'Release payment',
+        body: 'After delivery confirmation, the buyer can approve payment release to the seller.',
     },
     {
         ix: 'refund_expired',
         title: 'Refund after deadline',
-        body: 'If the deadline passes without a release, the buyer should be able to reclaim funds. The program must restrict refunds to the buyer.',
+        body: 'For a funded deal past its deadline, the buyer can request a refund. The program validates the final action.',
     },
 ];
 
 export const StepsSection = () => (
     <section className="container py-16 md:py-24">
         <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Planned escrow lifecycle</p>
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl">The rules the future program must enforce.</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Devnet escrow lifecycle</p>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">A clear, signer-authorized deal flow.</h2>
         </div>
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ESCROW_STEPS.map((s, i) => (

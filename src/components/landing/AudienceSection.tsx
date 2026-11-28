@@ -1,15 +1,15 @@
 const AUDIENCES = [
     {
         title: 'Freelancers',
-        body: 'Designers, developers and writers can see the client has already locked the payment before they start work.',
+        body: 'Write down the scope, amount and deadline, then create a Devnet escrow deal with Phantom.',
     },
     {
         title: 'Digital service providers',
-        body: 'Agree on scope, price and deadline once. Payment follows the agreement and does not depend on trust alone.',
+        body: 'Keep deal terms clear and track the confirmed Devnet status and transactions.',
     },
     {
         title: 'Small online businesses',
-        body: 'Sell to customers you have never met. Buyers pay with less risk, and sellers can see the funds are real.',
+        body: 'Explore a transparent buyer/seller flow using Solana Devnet test tokens.',
     },
 ];
 
@@ -17,14 +17,14 @@ export const AudienceSection = () => (
     <section className="border-y border-border bg-card">
         <div className="container grid gap-10 py-16 md:py-20 lg:grid-cols-[0.9fr_1.6fr] lg:gap-16">
             <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">The trust gap</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Who DealLock is for</p>
                 <h2 className="text-3xl font-bold leading-tight md:text-4xl">
-                    Online deals fail when one side has to go first.
+                    Make the terms clear before work starts.
                 </h2>
                 <p className="leading-relaxed text-muted-foreground">
-                    Buyers worry about paying for work that never arrives. Sellers worry about delivering and never
-                    getting paid. DealLock lets both sides start without that risk. It is built for creators and
-                    businesses in Ethiopia and other markets where cross-border payment protection is hard to get.
+                    DealLock helps buyers and sellers create clear terms and try escrow transactions on Solana Devnet.
+                    Devnet is for testing only; DealLock is intended for
+                    creators and businesses in Ethiopia and other markets where cross-border payment protection is hard to get.
                 </p>
             </div>
             <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">

@@ -25,6 +25,7 @@ export const formatDateTime = (unixSeconds: number): string =>
 export const STATUS_LABEL: Record<DealStatus, string> = {
     pending: 'Pending',
     funded: 'Funded',
+    deliveryConfirmed: 'Delivery confirmed',
     completed: 'Completed',
     refunded: 'Refunded',
 };

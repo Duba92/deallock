@@ -19,7 +19,7 @@ import { cn } from '@/lib/utils';
 export const WalletButton = ({ className }: { className?: string }) => {
     const { publicKey, connected, connecting, disconnect } = useWallet();
     const { setVisible } = useWalletModal();
-    const { balance } = useSolBalance();
+    const { balance, loading: balanceLoading, error: balanceError } = useSolBalance();
     const { toast } = useToast();
 
     if (!connected || !publicKey) {
@@ -54,6 +54,18 @@ export const WalletButton = ({ className }: { className?: string }) => {
         }
     };
 
+    const disconnectWallet = async () => {
+        try {
+            await disconnect();
+        } catch {
+            toast({
+                title: 'Could not disconnect wallet',
+                description: 'Please retry disconnecting Phantom.',
+                variant: 'destructive',
+            });
+        }
+    };
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -64,8 +76,8 @@ export const WalletButton = ({ className }: { className?: string }) => {
                         className,
                     )}
                 >
-                    <span className="font-medium tabular-nums text-foreground">
-                        {balance === null ? '—' : formatSol(balance, 3)}
+                    <span className="font-medium tabular-nums text-foreground" aria-live="polite">
+                        {balanceLoading ? 'Loading…' : balance === null ? 'Balance unavailable' : formatSol(balance, 3)}
                     </span>
                     <span className="rounded-md bg-accent px-2 py-1 font-mono text-xs text-accent-foreground">
                         {shortenAddress(address)}
@@ -77,6 +89,11 @@ export const WalletButton = ({ className }: { className?: string }) => {
                     <span className="block text-xs font-normal text-muted-foreground">Connected on Devnet</span>
                     <span className="block break-all font-mono text-xs">{address}</span>
                 </DropdownMenuLabel>
+                {balanceError && (
+                    <p role="alert" className="px-2 py-1 text-xs text-destructive">
+                        {balanceError}
+                    </p>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={copyAddress}>
                     <Copy className="mr-2 h-4 w-4" /> Copy address
@@ -87,7 +104,7 @@ export const WalletButton = ({ className }: { className?: string }) => {
                     </a>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => disconnect()} className="text-destructive focus:text-destructive">
+                <DropdownMenuItem onClick={() => void disconnectWallet()} className="text-destructive focus:text-destructive">
                     <LogOut className="mr-2 h-4 w-4" /> Disconnect
                 </DropdownMenuItem>
             </DropdownMenuContent>
