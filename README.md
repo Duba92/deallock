@@ -40,4 +40,3 @@ The app targets Solana Devnet for wallet display and balance lookup. Set `VITE_S
 - View draft totals on the dashboard.
 
 Drafts are not shared with another user and are not blockchain records. The deal helper is a small local text parser, not an AI service. On-chain deal creation, funding, release, refunds, and transaction history require a reviewed and deployed Solana program plus its client integration.
-

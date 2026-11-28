@@ -60,4 +60,3 @@ const CreateDeal = () => {
 };
 
 export default CreateDeal;
-

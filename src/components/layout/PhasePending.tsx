@@ -35,10 +35,9 @@ export const PhasePending = ({ eyebrow, title, description, phase, planned }: Ph
                     This feature needs a deployed Anchor program and a connected client implementation before it can show live data.
                 </p>
                 <Link to="/about" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
-                    See how DealLock works â†’
+                    See how DealLock works →
                 </Link>
             </aside>
         </div>
     </div>
 );
-

@@ -50,4 +50,3 @@ export const StepsSection = () => (
         </ol>
     </section>
 );
-

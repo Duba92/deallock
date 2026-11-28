@@ -21,4 +21,3 @@ export const SiteFooter = () => (
         </div>
     </footer>
 );
-

@@ -34,4 +34,3 @@ const AiAssistant = () => {
     </div>;
 };
 export default AiAssistant;
-

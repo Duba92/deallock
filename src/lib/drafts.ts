@@ -46,4 +46,3 @@ export const updateDraft = (id: string, draft: DealDraft): void => {
 export const deleteDraft = (id: string): void => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(getSavedDrafts().filter((draft) => draft.id !== id)));
 };
-

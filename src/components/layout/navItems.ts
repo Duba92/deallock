@@ -11,4 +11,3 @@ export const NAV_ITEMS: NavItem[] = [
     { to: '/history', label: 'History' },
     { to: '/about', label: 'How It Works' },
 ];
-

@@ -14,4 +14,3 @@ const DealDetails = () => {
     </div>;
 };
 export default DealDetails;
-

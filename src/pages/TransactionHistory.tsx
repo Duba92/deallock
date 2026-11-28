@@ -7,4 +7,3 @@ const TransactionHistory = () => <div className="container py-12 md:py-16">
     <div className="mt-6 rounded-xl border border-dashed border-input p-8 text-center"><p className="text-muted-foreground">No on-chain transactions available.</p><Link to="/about" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">View current app status</Link></div>
 </div>;
 export default TransactionHistory;
-

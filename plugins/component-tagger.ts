@@ -1,10 +1,24 @@
 import { parse } from "@babel/parser";
-import { walk } from "estree-walker";
+import { walk, type Node } from "estree-walker";
 import MagicString from "magic-string";
 import path from "node:path";
 import type { Plugin } from "vite";
 
 const VALID_EXTENSIONS = new Set([".jsx", ".tsx"]);
+
+interface JSXNode extends Node {
+  type: string;
+  name?: {
+    type?: string;
+    name?: string;
+    end?: number | null;
+  };
+  attributes?: Array<{
+    type?: string;
+    name?: { name?: string };
+  }>;
+  loc?: { start: { line: number; column: number } };
+}
 
 /**
  * Returns a Vite plugin that adds component data attributes for component selection.
@@ -32,14 +46,15 @@ export default function componentTagger(): Plugin {
         const ms = new MagicString(code);
         const fileRelative = path.relative(process.cwd(), id);
 
-        walk(ast as any, {
-          enter(node: any) {
+        walk(ast as unknown as Node, {
+          enter(node) {
             try {
-              if (node.type !== "JSXOpeningElement") return;
+              const jsxNode = node as unknown as JSXNode;
+              if (jsxNode.type !== "JSXOpeningElement") return;
 
               // ── 1. Extract the tag / component name ──────────────────────────────
-              if (node.name?.type !== "JSXIdentifier") return;
-              const tagName = node.name.name as string;
+              if (jsxNode.name?.type !== "JSXIdentifier") return;
+              const tagName = jsxNode.name.name;
               if (!tagName) return;
 
               // Skip certain HTML elements that are too generic
@@ -56,22 +71,22 @@ export default function componentTagger(): Plugin {
               if (skipElements.has(tagName.toLowerCase())) return;
 
               // ── 2. Check whether the tag already has data-component-id ───────────────
-              const alreadyTagged = node.attributes?.some(
-                (attr: any) =>
+              const alreadyTagged = jsxNode.attributes?.some(
+                (attr) =>
                   attr.type === "JSXAttribute" &&
                   attr.name?.name === "data-component-id",
               );
               if (alreadyTagged) return;
 
               // ── 3. Build the id "relative/file.jsx:line:column" ─────────────────
-              const loc = node.loc?.start;
+              const loc = jsxNode.loc?.start;
               if (!loc) return;
               const componentId = `${fileRelative}:${loc.line}:${loc.column}`;
 
               // ── 4. Inject the attributes just after the tag name ────────────────
-              if (node.name.end != null) {
+              if (jsxNode.name.end != null) {
                 ms.appendLeft(
-                  node.name.end,
+                  jsxNode.name.end,
                   ` data-component-id="${componentId}" data-component-name="${tagName}"`,
                 );
               }

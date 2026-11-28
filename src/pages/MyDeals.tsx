@@ -28,4 +28,3 @@ const MyDeals = () => {
     </div>;
 };
 export default MyDeals;
-

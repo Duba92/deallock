@@ -12,6 +12,7 @@ export const useSolBalance = () => {
     useEffect(() => {
         if (!publicKey) {
             setBalance(null);
+            setLoading(false);
             return;
         }
         let cancelled = false;

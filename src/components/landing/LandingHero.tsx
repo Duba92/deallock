@@ -61,4 +61,3 @@ export const LandingHero = () => (
         </div>
     </section>
 );
-

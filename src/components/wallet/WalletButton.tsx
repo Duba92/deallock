@@ -42,8 +42,16 @@ export const WalletButton = ({ className }: { className?: string }) => {
     const address = publicKey.toBase58();
 
     const copyAddress = async () => {
-        await navigator.clipboard.writeText(address);
-        toast({ title: 'Address copied', description: shortenAddress(address, 6) });
+        try {
+            await navigator.clipboard.writeText(address);
+            toast({ title: 'Address copied', description: shortenAddress(address, 6) });
+        } catch {
+            toast({
+                title: 'Could not copy address',
+                description: 'Allow clipboard access or copy the address manually.',
+                variant: 'destructive',
+            });
+        }
     };
 
     return (
