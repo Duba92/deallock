@@ -12,10 +12,13 @@ DealLock helps freelancers and clients agree on clear work terms before payment.
 - Buyer-authorized funding, seller-authorized delivery confirmation, buyer-authorized release, and deadline-gated buyer refunds.
 - Confirmed transaction signatures with Solana Explorer links.
 - Optional local drafts and browser-local confirmed transaction history.
+- AI Deal Assistant that extracts deal fields from natural-language descriptions for review before creating an on-chain deal.
+- Responsive desktop sidebar and mobile bottom navigation.
+- Settings page showing wallet, network, and program details.
 
 ## Suggested demo
 
-1. Connect a Phantom wallet configured for Devnet.
+1. Connect a Phantom wallet (or use the built-in Temporary wallet) configured for Devnet.
 2. Create a deal and approve the transaction in Phantom.
 3. Use the buyer wallet to fund the new pending deal.
 4. Connect the assigned seller wallet and confirm delivery before the deadline.
@@ -30,7 +33,7 @@ React, TypeScript, Vite, Tailwind CSS, Solana wallet adapter, `@solana/web3.js`,
 
 ## Verification status
 
-The client uses the supplied IDL and configured Devnet program ID `3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw`. The checked-in Rust source declares a different program ID and does not match the deployed interface. The deployed binary has not been independently verified against the supplied IDL, and no real buyer/seller transactions have been submitted as part of this coding work. The seven reported passing contract tests and the remaining failing test were not run here; no claim is made that the failing test is fixed.
+The client uses the supplied IDL and configured Devnet program ID `3ftiEqxbQ5DJ4mvsL56LVxSXTR4qCKvTXBeBeUu8UFRw`. The checked-in Rust source declares the same program ID but the deployed binary has not been independently matched to the repository Rust source. No real buyer/seller transactions have been submitted as part of this coding work. The seven reported passing contract tests and the remaining failing test were not run here; no claim is made that the failing test is fixed.
 
 ## Demo
 
