@@ -3,7 +3,7 @@ import { ESCROW_STEPS } from '@/components/landing/StepsSection';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { PROGRAM_ID, explorerAddressUrl } from '@/config/solana';
 
-const SECURITY_RULES = [
+const PLANNED_RULES = [
     'Only the buyer who created a deal can release its payment.',
     'Refunds can only be sent to the original buyer wallet.',
     'A deal can be funded exactly once, with exactly the agreed amount.',
@@ -15,23 +15,23 @@ const SECURITY_RULES = [
 const FAQ = [
     {
         q: 'Is this real money?',
-        a: 'No. DealLock currently runs on Solana Devnet, a test network. Devnet SOL is free from the faucet and has no real-world value.',
+        a: 'No escrow program is deployed yet. The current app only saves local drafts and does not move SOL.',
     },
     {
         q: 'How do I set up Phantom for Devnet?',
         a: 'In Phantom, open Settings, then Developer Settings, and turn on Testnet Mode with Solana Devnet selected. Then request free SOL from faucet.solana.com.',
     },
     {
-        q: 'Can the AI move my funds?',
-        a: 'No. The assistant only turns your message into form fields. You review them, and every transaction is signed by you in Phantom. The AI never sees private keys.',
+        q: 'Can the deal helper move my funds?',
+        a: 'The browser helper extracts basic text into draft fields. It is not an AI service and does not sign or submit transactions.',
     },
     {
         q: 'What if the seller never delivers?',
-        a: 'Do not release the payment. Once the deadline passes, use Refund to send the locked SOL back to your wallet.',
+        a: 'The refund flow is not available until the on-chain program is implemented and deployed.',
     },
     {
         q: 'Can the seller cancel a deal?',
-        a: 'Not in this version. To keep the rules simple and safe, only the buyer can release or refund.',
+        a: 'Seller cancellation is not implemented. The proposed lifecycle gives the buyer release and expired-refund actions.',
     },
 ];
 
@@ -39,8 +39,8 @@ const About = () => (
     <div className="container py-12 md:py-16">
         <PageHeader
             eyebrow="About & How It Works"
-            title="Escrow without a middleman"
-            description="DealLock is an open-source escrow app on Solana. A small Rust program (smart contract) holds the buyer's payment and only lets it move according to fixed rules."
+            title="DealLock project status"
+            description="DealLock is a Solana escrow project. This frontend can prepare local deal drafts; the escrow program has not been deployed, so it cannot hold or transfer SOL."
         />
 
         <section className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -63,9 +63,9 @@ const About = () => (
 
             <aside className="space-y-6">
                 <div className="rounded-xl bg-ink p-6 text-ink-foreground">
-                    <h2 className="text-xl font-bold text-ink-foreground">Rules enforced on-chain</h2>
+                    <h2 className="text-xl font-bold text-ink-foreground">Planned program rules</h2>
                     <ul className="mt-4 space-y-3">
-                        {SECURITY_RULES.map((r) => (
+                        {PLANNED_RULES.map((r) => (
                             <li key={r} className="flex gap-3 text-sm leading-relaxed text-ink-foreground/80">
                                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
                                 {r}
@@ -110,3 +110,4 @@ const About = () => (
 );
 
 export default About;
+
