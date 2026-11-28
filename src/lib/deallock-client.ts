@@ -133,11 +133,11 @@ const readOnlyWallet: ProviderWallet = {
     publicKey: SystemProgram.programId,
     signTransaction: async <T extends Transaction | VersionedTransaction>(transaction: T): Promise<T> => {
         void transaction;
-        throw new Error('Connect Phantom before signing a transaction.');
+            throw new Error('Connect your wallet before signing a transaction.');
     },
     signAllTransactions: async <T extends Transaction | VersionedTransaction>(transactions: T[]): Promise<T[]> => {
         void transactions;
-        throw new Error('Connect Phantom before signing a transaction.');
+            throw new Error('Connect your wallet before signing a transaction.');
     },
 };
 

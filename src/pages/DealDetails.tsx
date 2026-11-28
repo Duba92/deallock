@@ -23,6 +23,7 @@ const DealDetails = () => {
     const [refreshing, setRefreshing] = useState(false);
     const [actionError, setActionError] = useState('');
     const [transaction, setTransaction] = useState<{ signature: string; historyWarning?: string } | null>(null);
+    const [linkCopied, setLinkCopied] = useState(false);
 
     useEffect(() => {
         if (draft) return;
@@ -111,6 +112,16 @@ const DealDetails = () => {
         }
     };
 
+    const copyDealLink = async (address: string) => {
+        try {
+            await navigator.clipboard.writeText(`${window.location.origin}/deals/${address}`);
+            setLinkCopied(true);
+            window.setTimeout(() => setLinkCopied(false), 2000);
+        } catch {
+            setLinkCopied(false);
+        }
+    };
+
     if (draft) return <div className="container py-12 md:py-16">
         <PageHeader eyebrow="Local Draft" title={draft.title} description="Review the deal details saved in this browser." />
         <div className="mt-8 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">This is a local draft only. It has no on-chain address, has not been funded, and cannot transfer SOL.</div>
@@ -142,6 +153,7 @@ const DealDetails = () => {
             <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-accent-foreground">{STATUS_LABEL[deal.status]}</span>
             <span className="text-sm text-muted-foreground">Deal ID {deal.dealId}</span>
             <a className="inline-flex items-center gap-1 text-sm font-medium text-primary underline" href={explorerAddressUrl(deal.address)} target="_blank" rel="noreferrer">View account <ExternalLink className="h-3.5 w-3.5" /></a>
+            <Button variant="outline" size="sm" onClick={() => void copyDealLink(deal.address)}>{linkCopied ? 'Link copied' : 'Copy deal link'}</Button>
         </div>
         <dl className="mt-6 grid max-w-3xl gap-4 rounded-xl border border-border bg-card p-6 sm:grid-cols-2">
             <div><dt className="text-sm text-muted-foreground">Agreed amount</dt><dd className="mt-1 font-semibold">{formatSol(lamportsToSol(deal.amountLamports))}</dd></div>
@@ -156,7 +168,7 @@ const DealDetails = () => {
         <section className="mt-6 max-w-3xl rounded-xl border border-border bg-card p-6">
             <h2 className="font-display text-xl font-bold">Available actions</h2>
             <Button className="mt-3" size="sm" variant="outline" onClick={() => void refreshOnChain()} disabled={refreshing || !!action}>{refreshing ? 'Refreshing…' : 'Refresh status and chain time'}</Button>
-            {!connected && <p className="mt-3 text-sm text-muted-foreground">Connect the authorized Phantom wallet to act on this deal.</p>}
+            {!connected && <p className="mt-3 text-sm text-muted-foreground">Connect your wallet to act on this deal.</p>}
             {connected && !isBuyer && !isSeller && <p className="mt-3 text-sm text-muted-foreground">The connected wallet is not a party to this deal.</p>}
             {chainTimeError && <p role="alert" className="mt-3 text-sm text-destructive">{chainTimeError}</p>}
             {actionError && <p role="alert" className="mt-3 text-sm text-destructive">{actionError}</p>}
@@ -173,7 +185,7 @@ const DealDetails = () => {
                 {isBuyer && deal.status === 'funded' && !refundAvailable && !beforeDeadline && !chainTimeError && <p className="self-center text-sm text-muted-foreground">The deadline has passed on Devnet; waiting for the chain timestamp to advance before refund eligibility.</p>}
                 {isSeller && deal.status === 'funded' && !beforeDeadline && !chainTimeError && <p className="self-center text-sm text-muted-foreground">The delivery deadline has passed. Delivery confirmation is disabled.</p>}
             </div>}
-            {action && <p role="status" className="mt-3 text-sm text-muted-foreground">Approve the transaction in Phantom. Success is shown only after Devnet confirms it.</p>}
+            {action && <p role="status" className="mt-3 text-sm text-muted-foreground">Approve the transaction in your wallet. Success is shown only after Devnet confirms it.</p>}
         </section>
         <Link to="/deals" className="mt-6 inline-block text-sm font-semibold text-primary hover:underline">Back to deals</Link>
     </div>;

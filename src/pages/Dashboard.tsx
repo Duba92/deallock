@@ -17,7 +17,7 @@ const Dashboard = () => {
     return <div className="container py-12 md:py-16"><PageHeader eyebrow="Dashboard" title="Deal workspace" description="A live summary of Devnet escrow accounts and drafts saved in this browser." />
         <p className="mt-3 text-sm text-muted-foreground">Devnet amounts are test tokens, not mainnet value. Draft totals are not funds held in escrow.</p>
         {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
-        {!connected && <p className="mt-4 text-sm text-muted-foreground">Connect Phantom to load escrow accounts associated with your wallet.</p>}
+        {!connected && <p className="mt-4 text-sm text-muted-foreground">Connect your wallet to load escrow accounts associated with your wallet.</p>}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-border bg-card p-6"><p className="text-sm text-muted-foreground">On-chain deals</p><p className="mt-2 text-3xl font-bold">{loading ? '…' : connected ? deals.length : '—'}</p></div>
             <div className="rounded-xl border border-border bg-card p-6"><p className="text-sm text-muted-foreground">Funded escrow amounts</p><p className="mt-2 text-3xl font-bold">{loading ? '…' : connected ? formatSol(fundedAmount) : '—'}</p></div>

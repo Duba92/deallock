@@ -19,15 +19,15 @@ const transactionHistoryWarning =
 export const getSolanaErrorMessage = (error: unknown): string => {
     const message = error instanceof Error ? error.message : String(error);
     if (/user rejected|user denied|rejected the request|declined/i.test(message)) {
-        return 'Phantom rejected the transaction. No transaction was submitted.';
+        return 'The wallet rejected the transaction. No transaction was submitted.';
     }
     if (/insufficient funds|attempt to debit|insufficient lamports/i.test(message)) {
-        return 'Insufficient SOL for this transaction and its network fee. Add Devnet SOL to your Phantom wallet and retry.';
+            return 'Insufficient SOL for this transaction and its network fee. Add Devnet SOL to your wallet and retry.';
     }
     if (/429|rate limit|timeout|network|fetch failed|failed to fetch|rpc/i.test(message)) {
         return 'Could not complete the Devnet request. Check your connection and try again.';
     }
-    return message || 'The transaction failed. Check Phantom and Devnet, then try again.';
+    return message || 'The transaction failed. Check your wallet and Devnet, then try again.';
 };
 
 export const useDealLock = () => {
@@ -64,7 +64,7 @@ export const useDealLock = () => {
 
     const requireSigner = useCallback(() => {
         if (!connected || !publicKey || !anchorWallet || !anchorWallet.publicKey.equals(publicKey)) {
-            throw new Error('Connect Phantom on Solana Devnet before creating or changing an escrow deal.');
+            throw new Error('Connect your wallet on Solana Devnet before creating or changing an escrow deal.');
         }
         return publicKey;
     }, [anchorWallet, connected, publicKey]);

@@ -96,7 +96,7 @@ const MyDeals = () => {
             <p className="mt-1 text-sm text-muted-foreground">Showing deals where your connected wallet is the buyer or seller.</p>
             {chainLoading && <p role="status" className="mt-4 text-sm text-muted-foreground">Loading deals from Solana Devnet…</p>}
             {chainError && <p role="alert" className="mt-4 text-sm text-destructive">{chainError}</p>}
-            {!connected && <p className="mt-4 text-sm text-muted-foreground">Connect Phantom to load deals associated with your wallet.</p>}
+            {!connected && <p className="mt-4 text-sm text-muted-foreground">Connect your wallet to load deals associated with your wallet.</p>}
             {connected && !chainLoading && !chainError && deals.length === 0 && <p className="mt-4 text-sm text-muted-foreground">No on-chain deals found for {publicKey?.toBase58()}.</p>}
             <div className="mt-4 grid max-w-3xl gap-4">{deals.map((deal) => <Link key={deal.address} to={`/deals/${deal.address}`} className="block rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-primary/40">
                 <div className="flex flex-wrap items-start justify-between gap-3">

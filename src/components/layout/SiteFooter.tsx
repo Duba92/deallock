@@ -8,7 +8,7 @@ export const SiteFooter = () => (
             <div className="space-y-3">
                 <Logo />
                 <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                    Solana Devnet escrow prototype. Every on-chain action requires Phantom approval; use test SOL only.
+                    DealLock runs on Solana Devnet. Every on-chain action requires wallet approval; use test SOL only.
                 </p>
             </div>
             <nav className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3" aria-label="Footer">
