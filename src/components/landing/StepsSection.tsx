@@ -4,30 +4,30 @@ export const ESCROW_STEPS = [
     {
         ix: 'create_deal',
         title: 'Create the deal',
-        body: 'The buyer enters the seller wallet, title, description, amount and deadline. This creates a deal account on Solana.',
+        body: 'The buyer will enter the seller wallet, title, description, amount and deadline. The future program will create a deal account on Solana.',
     },
     {
         ix: 'fund_deal',
         title: 'Lock the payment',
-        body: 'The buyer deposits the exact agreed amount into a vault that only the program controls. A deal can be funded once.',
+        body: 'The buyer will deposit the exact agreed amount into a program-controlled vault. A deal should be fundable once.',
     },
     {
         ix: 'release_payment',
         title: 'Release on delivery',
-        body: 'When the work is delivered, the buyer approves the release and the SOL goes straight to the seller.',
+        body: 'When the work is delivered, the buyer should be able to approve release of SOL to the seller.',
     },
     {
         ix: 'refund_expired',
         title: 'Refund after deadline',
-        body: 'If the deadline passes without a release, the buyer can reclaim the funds. Refunds only ever go to the original buyer.',
+        body: 'If the deadline passes without a release, the buyer should be able to reclaim funds. The program must restrict refunds to the buyer.',
     },
 ];
 
 export const StepsSection = () => (
     <section className="container py-16 md:py-24">
         <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Four on-chain steps</p>
-            <h2 className="text-3xl font-bold leading-tight md:text-4xl">Simple for people. Enforced by code.</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Planned escrow lifecycle</p>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">The rules the future program must enforce.</h2>
         </div>
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {ESCROW_STEPS.map((s, i) => (
@@ -50,3 +50,4 @@ export const StepsSection = () => (
         </ol>
     </section>
 );
+
