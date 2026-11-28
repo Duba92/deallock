@@ -15,7 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
     { to: '/create', label: 'Create Deal', shortLabel: 'Create', icon: FilePlus2, mobile: true },
     { to: '/deals', label: 'My Deals', shortLabel: 'Deals', icon: Briefcase, mobile: true },
     { to: '/history', label: 'Transactions', shortLabel: 'History', icon: History, mobile: true },
-    { to: '/assistant', label: 'AI Assistant', shortLabel: 'Assistant', icon: Sparkles, mobile: false },
+    { to: '/assistant', label: 'AI Assistant', shortLabel: 'Assistant', icon: Sparkles, mobile: true },
     { to: '/settings', label: 'Settings', shortLabel: 'Settings', icon: Settings, mobile: true },
 ];
 

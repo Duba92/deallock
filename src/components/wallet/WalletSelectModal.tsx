@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useWallet, type Wallet } from '@solana/wallet-adapter-react';
-import { WalletReadyState, type WalletName } from '@solana/wallet-adapter-base';
+import { WalletReadyState } from '@solana/wallet-adapter-base';
 import { Check, Download, Loader2, Wallet as WalletIcon, Sparkles } from 'lucide-react';
 import {
     Dialog,
@@ -10,6 +10,8 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { demoWallet } from '@/lib/demo-wallet';
+import { DEMO_WALLET_ENABLED } from '@/config/solana';
 
 /** Popular Solana wallets to offer when nothing is detected yet. */
 const POPULAR_WALLETS = [
@@ -35,15 +37,13 @@ type WalletSelectModalProps = {
     onOpenChange: (open: boolean) => void;
 };
 
-/** Clean, beginner-friendly wallet picker built on the app's design system. */
+/** Clean wallet picker with demo wallet option for testing. */
 export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps) => {
     const { wallets, wallet, select, connect, connecting } = useWallet();
     const [pending, setPending] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
-    // Connect only once the chosen wallet is the active selection. Keying off
-    // the selected adapter's own `connected` flag (not the global one) keeps
-    // switch-wallet working, where the previous wallet may still be connected.
+    // Connect only once the chosen wallet is the active selection.
     useEffect(() => {
         if (!pending) return;
         if (!wallet || wallet.adapter.name !== pending) return;
@@ -72,6 +72,13 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
         }
     }, [open]);
 
+    const connectDemoRole = (role: 'buyer' | 'seller') => {
+        if (connecting) return;
+        setError(null);
+        demoWallet.setRole(role);
+        onOpenChange(false);
+    };
+
     const detected = wallets.filter(
         (entry) =>
             entry.readyState === WalletReadyState.Installed ||
@@ -87,21 +94,14 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
         setPending(entry.adapter.name);
     };
 
-    const connectDemoWallet = () => {
-        if (connecting) return;
-        setError(null);
-        select('Temporary Wallet' as WalletName<'Temporary Wallet'>);
-        setPending('Temporary Wallet');
-    };
-
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-md">
                 <DialogHeader>
                     <DialogTitle>Connect a wallet</DialogTitle>
                     <DialogDescription>
-                        Choose a Solana wallet to use with DealLock on Devnet. Your wallet keeps
-                        control of your keys and secret phrases.
+                        Choose a wallet to use with DealLock. Real wallets connect to Solana Devnet.
+                        The Temporary Demo Wallet lets you test the full escrow flow without installing anything.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -114,44 +114,48 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                     </p>
                 )}
 
-                {/* Prominent temporary wallet option */}
-                <section
-                    className={cn(
-                        'rounded-xl border border-warning/30 bg-warning-soft p-3 transition-colors hover:border-warning/50',
-                        pending === 'Temporary Wallet' && 'border-warning',
-                    )}
-                >
-                    <button
-                        type="button"
-                        onClick={connectDemoWallet}
-                        disabled={connecting}
-                        className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition-colors duration-200 ease-ui hover:border-primary/40 disabled:opacity-70"
+                {/* Prominent demo wallet option */}
+                {DEMO_WALLET_ENABLED && (
+                    <section
+                        className="rounded-xl border border-warning/30 bg-warning-soft p-4 mb-4 transition-colors hover:border-warning/50"
                     >
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning text-warning-foreground">
-                            <Sparkles className="h-5 w-5" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-semibold">
-                                Temporary Wallet – Devnet Only
-                            </span>
-                            <span className="block text-xs text-muted-foreground">
-                                {pending === 'Temporary Wallet'
-                                    ? 'Connecting temporary wallet…'
-                                    : 'No install needed · real Devnet transactions'}
-                            </span>
-                        </span>
-                        {pending === 'Temporary Wallet' || connecting ? (
-                            <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-                        ) : (
-                            <Check className="h-4 w-4 text-success" />
-                        )}
-                    </button>
-                    <p className="mt-2 text-[11px] leading-relaxed text-warning">
-                        Generates a temporary in-browser keypair for Devnet testing only. Secret key
-                        stays in this browser&rsquo;s localStorage and is never shown. Not for mainnet
-                        or valuable funds.
-                    </p>
-                </section>
+                        <DialogDescription className="text-sm mb-3">
+                            Temporary Demo Wallet (no installation required)
+                        </DialogDescription>
+                        <div className="grid grid-cols-2 gap-2">
+                            <button
+                                type="button"
+                                onClick={() => connectDemoRole('buyer')}
+                                disabled={connecting}
+                                className={cn(
+                                    'flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:border-warning/50 disabled:opacity-70',
+                                    pending === 'buyer' && 'border-warning bg-warning/20',
+                                )}
+                            >
+                                <Sparkles className="h-5 w-5 text-warning" />
+                                <span className="text-xs font-medium text-foreground">Buyer Demo</span>
+                                <span className="text-[10px] text-muted-foreground">100.00 DEMO SOL</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => connectDemoRole('seller')}
+                                disabled={connecting}
+                                className={cn(
+                                    'flex flex-col items-center justify-center gap-2 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:border-warning/50 disabled:opacity-70',
+                                    pending === 'seller' && 'border-warning bg-warning/20',
+                                )}
+                            >
+                                <Sparkles className="h-5 w-5 text-warning" />
+                                <span className="text-xs font-medium text-foreground">Seller Demo</span>
+                                <span className="text-[10px] text-muted-foreground">100.00 DEMO SOL</span>
+                            </button>
+                        </div>
+                        <p className="mt-2 text-[11px] leading-relaxed text-warning">
+                            Virtual DEMO SOL — not real blockchain funds. Demo data is stored in this
+                            browser only.
+                        </p>
+                    </section>
+                )}
 
                 <div className="space-y-2">
                     {detected.length > 0 ? (
@@ -182,13 +186,13 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                                     )}
                                     <span className="min-w-0 flex-1">
                                         <span className="block truncate text-sm font-medium">{name}</span>
-<span className="block text-xs text-muted-foreground">
-                                        {isPending
-                                            ? 'Connecting…'
-                                            : entry.readyState === WalletReadyState.Loadable
-                                              ? 'No install needed'
-                                              : 'Detected'}
-                                    </span>
+                                        <span className="block text-xs text-muted-foreground">
+                                            {isPending
+                                                ? 'Connecting…'
+                                                : entry.readyState === WalletReadyState.Loadable
+                                                  ? 'No install needed'
+                                                  : 'Detected'}
+                                        </span>
                                     </span>
                                     {isPending || connecting ? (
                                         <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
@@ -243,7 +247,7 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                 )}
 
                 <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    The Temporary wallet is generated and stored only in this browser for Devnet
+                    The Temporary Wallet is generated and stored only in this browser for Devnet
                     testing. It never asks for or displays your keys or seed phrase.
                 </p>
             </DialogContent>

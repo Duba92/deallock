@@ -24,6 +24,10 @@ export const DEAL_LIMITS = {
     MAX_DEADLINE_DAYS: 365,
 } as const;
 
+/** When true, enables the Temporary Demo Wallet for presentations and testing. */
+export const DEMO_WALLET_ENABLED =
+    import.meta.env.VITE_ENABLE_DEMO_WALLET === 'true' || import.meta.env.DEV;
+
 export const explorerTxUrl = (signature: string): string =>
     `https://explorer.solana.com/tx/${signature}?cluster=${SOLANA_CLUSTER}`;
 
