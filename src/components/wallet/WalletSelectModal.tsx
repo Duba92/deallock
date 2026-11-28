@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useWallet, type Wallet } from '@solana/wallet-adapter-react';
-import { WalletReadyState } from '@solana/wallet-adapter-base';
-import { Check, Download, Loader2, Wallet as WalletIcon } from 'lucide-react';
+import { WalletReadyState, type WalletName } from '@solana/wallet-adapter-base';
+import { Check, Download, Loader2, Wallet as WalletIcon, Sparkles } from 'lucide-react';
 import {
     Dialog,
     DialogContent,
@@ -87,6 +87,13 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
         setPending(entry.adapter.name);
     };
 
+    const connectDemoWallet = () => {
+        if (connecting) return;
+        setError(null);
+        select('Temporary Wallet' as WalletName<'Temporary Wallet'>);
+        setPending('Temporary Wallet');
+    };
+
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-md">
@@ -106,6 +113,45 @@ export const WalletSelectModal = ({ open, onOpenChange }: WalletSelectModalProps
                         {error}
                     </p>
                 )}
+
+                {/* Prominent demo wallet option */}
+                <section
+                    className={cn(
+                        'rounded-xl border border-warning/30 bg-warning-soft p-3 transition-colors hover:border-warning/50',
+                        pending === 'Temporary Wallet' && 'border-warning',
+                    )}
+                >
+                    <button
+                        type="button"
+                        onClick={connectDemoWallet}
+                        disabled={connecting}
+                        className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition-colors duration-200 ease-ui hover:border-primary/40 disabled:opacity-70"
+                    >
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning text-warning-foreground">
+                            <Sparkles className="h-5 w-5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold">
+                                Temporary Demo Wallet – Devnet Only
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                                {pending === 'Temporary Wallet'
+                                    ? 'Connecting demo wallet…'
+                                    : 'No install needed · real Devnet transactions'}
+                            </span>
+                        </span>
+                        {pending === 'Temporary Wallet' || connecting ? (
+                            <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                        ) : (
+                            <Check className="h-4 w-4 text-success" />
+                        )}
+                    </button>
+                    <p className="mt-2 text-[11px] leading-relaxed text-warning">
+                        Generates a temporary in-browser keypair for Devnet testing only. Secret key
+                        stays in this browser&rsquo;s localStorage and is never shown. Not for mainnet
+                        or valuable funds.
+                    </p>
+                </section>
 
                 <div className="space-y-2">
                     {detected.length > 0 ? (
