@@ -97,6 +97,4 @@ Push this repository to GitHub, import it in Vercel, and use the Vite preset:
 
 The public Devnet RPC is configured in the app; no Vite secrets are required. Never add wallet private keys or seed phrases to the repository or deployment settings.
 
-## Demo
-
-[Open the Vercel deployment](https://deallock-k9vz-git-main-duba-dida-s-projects.vercel.app/)
+To run locally: `npm ci && npm run dev`. No live deployment is currently available — the Vercel link previously referenced is no longer active.
