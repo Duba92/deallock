@@ -32,12 +32,13 @@ export const PhasePending = ({ eyebrow, title, description, phase, planned }: Ph
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-foreground">Build status</p>
                 <p className="mt-2 font-display text-xl font-bold text-accent-foreground">{phase}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    This page reads real Devnet data, so it goes live after the Anchor program is deployed.
+                    This feature needs a deployed Anchor program and a connected client implementation before it can show live data.
                 </p>
                 <Link to="/about" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
-                    See how DealLock works →
+                    See how DealLock works â†’
                 </Link>
             </aside>
         </div>
     </div>
 );
+
