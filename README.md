@@ -2,7 +2,7 @@
 
 Solana Devnet escrow frontend for structuring buyer/seller terms, creating escrow deals, tracking on-chain status, and invoking the deployed program's deal actions with Phantom approval.
 
-> **Devnet demo.** DealLock runs on Solana Devnet with test SOL only. The frontend uses the supplied Anchor IDL; the deployed binary has not been independently matched to the repository Rust source. **Do not use valuable funds.** No private keys or seed phrases are requested or stored. Every transaction is signed through the connected Phantom wallet; the application does not independently initiate transfers.
+> **Devnet demo.** DealLock runs on Solana Devnet with test SOL only. The frontend uses the supplied Anchor IDL; the deployed binary has not been independently matched to the repository Rust source. **Do not use valuable funds.** Every transaction is signed through your connected wallet; the application does not independently initiate transfers. Phantom and other Wallet Standard wallets never expose your private keys or seed phrase to the app. The built-in Temporary Wallet generates a real in-browser keypair whose secret key is stored only in this browser's localStorage for Devnet testing — it is not a secure key manager, is Devnet-only, and should never hold valuable funds.
 
 ## Features
 
@@ -24,6 +24,12 @@ Solana Devnet escrow frontend for structuring buyer/seller terms, creating escro
 | Anchor client | `@coral-xyz/anchor` 0.32.1 |
 
 The runtime adapter in `src/lib/deallock-client.ts` reshapes the legacy IDL to Anchor 0.32's current format and derives standard Anchor discriminators with byte-safe SHA-256. It does not add instructions, account layouts, or enum variants.
+
+## Wallets
+
+Any Solana Wallet Standard wallet (Phantom, Solflare, Backpack, Glow, etc.) can be connected on Devnet. Wallet approval is required for every transaction; the app never initiates transfers on its own.
+
+A built-in **Temporary Wallet** is available for instant zero-install Devnet testing. It generates a genuine in-browser keypair and signs real Devnet transactions. Its secret key is stored only in this browser's `localStorage` under `deallock:temporary-wallet:secret-key` and is never rendered in the UI. The Temporary Wallet is **Devnet-only** — it must not be used on mainnet, is not a secure key manager, and should never hold valuable funds. For anything beyond a quick demo, use a dedicated wallet such as Phantom.
 
 ## Run locally
 

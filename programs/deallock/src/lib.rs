@@ -100,9 +100,8 @@ pub mod deallock {
         ctx.accounts.deal.status = DealStatus::DeliveryConfirmed;
         emit!(DealDeliveryConfirmed {
             deal: ctx.accounts.deal.key(),
-            buyer: ctx.accounts.deal.buyer,
             seller: ctx.accounts.deal.seller,
-            amount_lamports: ctx.accounts.deal.amount_lamports,
+            deadline: ctx.accounts.deal.deadline,
         });
 
         Ok(())
@@ -298,12 +297,12 @@ pub struct FundDeal<'info> {
 
 #[derive(Accounts)]
 pub struct ConfirmDelivery<'info> {
-    #[account(has_one = buyer)]
     pub buyer: SystemAccount<'info>,
-    #[account(has_one = seller)]
     pub seller: Signer<'info>,
     #[account(
         mut,
+        has_one = buyer,
+        has_one = seller,
         seeds = [b"deal", buyer.key().as_ref(), deal.deal_id.to_le_bytes().as_ref()],
         bump = deal.bump
     )]
@@ -419,9 +418,8 @@ pub struct DealFunded {
 #[event]
 pub struct DealDeliveryConfirmed {
     pub deal: Pubkey,
-    pub buyer: Pubkey,
     pub seller: Pubkey,
-    pub amount_lamports: u64,
+    pub deadline: i64,
 }
 
 #[event]
