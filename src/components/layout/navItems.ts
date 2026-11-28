@@ -20,3 +20,9 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => item.mobile);
+
+export const isNavItemActive = (pathname: string, item: Pick<NavItem, 'to'>): boolean => {
+    if (item.to === '/dashboard') return pathname === '/' || pathname === '/dashboard';
+    if (item.to === '/deals') return pathname === '/deals' || pathname.startsWith('/deals/');
+    return pathname === item.to;
+};
