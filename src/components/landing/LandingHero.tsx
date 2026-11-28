@@ -4,9 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { EscrowFlowCard } from './EscrowFlowCard';
 
 const POINTS = [
-    'Funds are held by a program, not a middleman',
-    'Only the buyer can release payment',
-    'Refund to the buyer once the deadline passes',
+    'Draft deal terms in this browser',
+    'Review the intended escrow rules',
+    'On-chain escrow awaits program deployment',
 ];
 
 export const LandingHero = () => (
@@ -21,16 +21,16 @@ export const LandingHero = () => (
             >
                 <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground shadow-card">
                     <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                    Escrow on Solana, with an AI deal assistant
+                    Solana escrow project - draft tools available
                 </p>
                 <h1 className="text-[2.6rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.6rem]">
-                    Your money.
+                    Your deal terms.
                     <br />
-                    <span className="text-primary">Protected until the deal is done.</span>
+                    <span className="text-primary">Prepared clearly before you commit.</span>
                 </h1>
                 <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-                    DealLock holds a buyer's SOL in an on-chain escrow vault. The seller gets paid when the work
-                    is delivered. If the deadline passes first, the buyer gets the money back.
+                    Prepare and review escrow terms before they are shared. This build saves drafts in your browser;
+                    it does not yet hold SOL or send transactions because the DealLock program is not deployed.
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <Link
@@ -61,3 +61,4 @@ export const LandingHero = () => (
         </div>
     </section>
 );
+
