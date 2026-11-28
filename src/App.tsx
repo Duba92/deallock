@@ -9,6 +9,7 @@ import MyDeals from './pages/MyDeals';
 import DealDetails from './pages/DealDetails';
 import TransactionHistory from './pages/TransactionHistory';
 import Settings from './pages/Settings';
+import About from './pages/About';
 import NotFound from './pages/NotFound';
 
 const App = () => (
@@ -23,6 +24,7 @@ const App = () => (
                 <Route path="/deals/:dealAddress" element={<DealDetails />} />
                 <Route path="/history" element={<TransactionHistory />} />
                 <Route path="/settings" element={<Settings />} />
+                <Route path="/about" element={<About />} />
                 <Route path="*" element={<NotFound />} />
             </Route>
         </Routes>
