@@ -1,3 +1,4 @@
+
 import { Link, useLocation } from 'react-router-dom';
 import { Logo } from '@/components/brand/Logo';
 import { WalletButton } from '@/components/wallet/WalletButton';
@@ -5,7 +6,7 @@ import { NetworkBadge } from './NetworkBadge';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
 import { cn } from '@/lib/utils';
 
-/** Desktop left-side navigation sidebar. */
+/** Desktop right-side navigation sidebar. */
 export const Sidebar = ({ className }: { className?: string }) => {
     const { pathname } = useLocation();
 
@@ -16,13 +17,18 @@ export const Sidebar = ({ className }: { className?: string }) => {
                 className,
             )}
         >
-     <div className="flex min-h-screen flex-col lg:pl-64">
+            <div className="flex h-16 items-center gap-3 border-b border-border px-4">
                 <Logo />
                 <NetworkBadge className="ml-auto" />
             </div>
-            <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Main">
+
+            <nav
+                className="flex-1 space-y-1 overflow-y-auto p-3"
+                aria-label="Main"
+            >
                 {NAV_ITEMS.map((item) => {
                     const active = isNavItemActive(pathname, item);
+
                     return (
                         <Link
                             key={item.to}
@@ -35,12 +41,16 @@ export const Sidebar = ({ className }: { className?: string }) => {
                                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                             )}
                         >
-                            <item.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                            <item.icon
+                                className="h-5 w-5 shrink-0"
+                                aria-hidden="true"
+                            />
                             <span className="truncate">{item.label}</span>
                         </Link>
                     );
                 })}
             </nav>
+
             <div className="space-y-2 border-t border-border p-3">
                 <WalletButton className="w-full justify-center" />
             </div>
