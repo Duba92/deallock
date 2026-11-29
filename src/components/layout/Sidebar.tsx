@@ -16,7 +16,7 @@ export const Sidebar = ({ className }: { className?: string }) => {
                 className,
             )}
         >
-            <div className="flex min-h-screen flex-col lg:pr-64">
+     <div className="flex min-h-screen flex-col lg:pl-64">
                 <Logo />
                 <NetworkBadge className="ml-auto" />
             </div>
