@@ -1,4 +1,3 @@
-
 import { Link, useLocation } from 'react-router-dom';
 import { Logo } from '@/components/brand/Logo';
 import { WalletButton } from '@/components/wallet/WalletButton';
@@ -21,14 +20,9 @@ export const Sidebar = ({ className }: { className?: string }) => {
                 <Logo />
                 <NetworkBadge className="ml-auto" />
             </div>
-
-            <nav
-                className="flex-1 space-y-1 overflow-y-auto p-3"
-                aria-label="Main"
-            >
+            <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Main">
                 {NAV_ITEMS.map((item) => {
                     const active = isNavItemActive(pathname, item);
-
                     return (
                         <Link
                             key={item.to}
@@ -41,19 +35,15 @@ export const Sidebar = ({ className }: { className?: string }) => {
                                     : 'text-muted-foreground hover:bg-muted hover:text-foreground',
                             )}
                         >
-                            <item.icon
-                                className="h-5 w-5 shrink-0"
-                                aria-hidden="true"
-                            />
+                            <item.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                             <span className="truncate">{item.label}</span>
                         </Link>
                     );
                 })}
             </nav>
-
             <div className="space-y-2 border-t border-border p-3">
                 <WalletButton className="w-full justify-center" />
             </div>
         </aside>
     );
-};
+}; 
