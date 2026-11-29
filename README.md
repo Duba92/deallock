@@ -538,7 +538,6 @@ The current assistant uses a local deterministic parser, not a connected generat
 
 ## Transaction History
 
-- View demo activity.
 - Review confirmed Devnet activity.
 - Open related deals.
 - View transaction signatures.
