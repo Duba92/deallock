@@ -1,3 +1,4 @@
+
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
@@ -14,12 +15,15 @@ export const AppLayout = () => {
     return (
         <div className="min-h-screen bg-background">
             <Sidebar className="hidden lg:flex" />
-            <div className="flex min-h-screen flex-col lg:pl-64">
+
+            <div className="flex min-h-screen flex-col lg:pr-64">
                 <MobileTopBar className="lg:hidden" />
+
                 <main className="flex-1 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
                     <Outlet />
                 </main>
             </div>
+
             <BottomNav className="lg:hidden" />
         </div>
     );
