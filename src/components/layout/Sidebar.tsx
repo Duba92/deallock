@@ -12,11 +12,11 @@ export const Sidebar = ({ className }: { className?: string }) => {
     return (
         <aside
             className={cn(
-                'fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-border bg-card',
+                'fixed inset-y-0 right-0 z-40 w-64 flex-col border-l border-border bg-card',
                 className,
             )}
         >
-            <div className="flex h-16 items-center gap-3 border-b border-border px-4">
+            <div className="flex min-h-screen flex-col lg:pr-64">
                 <Logo />
                 <NetworkBadge className="ml-auto" />
             </div>
