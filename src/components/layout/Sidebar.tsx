@@ -5,14 +5,14 @@ import { NetworkBadge } from './NetworkBadge';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
 import { cn } from '@/lib/utils';
 
-/** Desktop right-side navigation sidebar. */
+/** Desktop left-side navigation sidebar. */
 export const Sidebar = ({ className }: { className?: string }) => {
     const { pathname } = useLocation();
 
     return (
         <aside
             className={cn(
-                'fixed inset-y-0 right-0 z-40 w-64 flex-col border-l border-border bg-card',
+                'fixed inset-y-0 left-0 z-40 w-64 flex-col border-r border-border bg-card',
                 className,
             )}
         >
