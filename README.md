@@ -889,10 +889,6 @@ The application does not currently store or deliver digital files.
 
 There are no implemented public seller listings, product catalogs, shopping carts, inventory management, or marketplace search.
 
-**No shared simulated demo database**
-
-Simulated demo data is stored locally and does not synchronize between devices.
-
 **No milestone payment system**
 
 The current program uses one agreed payment amount per deal.
